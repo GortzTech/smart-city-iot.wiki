@@ -4,12 +4,12 @@ The topic structure in the application is used for two things: handling broker c
 ```java
 topicStructures.add(new TopicStructure("GreenIoT","\\/([a-zA-Z0-9-_]{1,30})\\/([a-zA-Z0-9-_]{1,30})\\/([a-zA-Z0-9-_]{1,30})\\/([a-zA-Z0-9-_]{1,30})",1,4,2,"broker"));
 ```
-Figure 4, topic structure for data retrieval in the topic 
+Figure 4, topic structure for data retrieval in the broker topic 
  
-In the case of a topic structure for retrieving data, the last field of the TopicStructure constructor needs to be set to “broker”. The first field defines the name of the topic structure, followed by the RegEx of the topic and then the id of the groups that will be retrieved. The order of the ids are location, nodeName and organisation.
+When using the topic structure for a broker connection, the last field of the TopicStructure constructor needs to be set to “broker”. The first field defines the name of the topic structure, followed by the RegEx of the topic and then the id of the RegEx capture groups that will be used. The order of the capture groups are: location, nodeName and organisation. The RegEx is used to parse the topic and identify the parts that contain the required information. 
 
 ## API calls
-The Api support is structured in a three calls manner. One call to get all the sensor types which will be used at the start of the application to retrieve all the sensor types that the API supports. One to retrieve the latest values of a certain type. The last one to receive more sensor data of one sensor in particular. It is defined in the program as an interface that should be implemented.
+The Api support is structured in a three calls manner. The first is a call to get all the sensor types which will be used at the start of the application to retrieve all the sensor types that the API supports. The second one is to retrieve the latest values of a certain type. The last one is to receive sensor data history of a specific type from one sensor. The API structure is defined in the program as an interface that should be implemented.
 
 ```
 topicStructures.add(new TopicStructure("Gortz","",0,0,0,"api"));
