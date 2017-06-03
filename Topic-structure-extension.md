@@ -27,7 +27,7 @@ public interface BasicRestApi {
 ```
 Figure 6, BasicRestApi interface for API calls
 
-When using the topic structures for an API connection, the last field in the constructor should state “api”. In this case will there be no need for the regex or the ids so these can be left empty for the regex and zeroed for the ids. This can be seen in figure 5. The topic structure here will define the type of response required by the “getAllSensorTypes” call.  
+When using the topic structures for an API connection, the last field in the constructor should state “api”. In this case will there be no need for the regex or the ids so these can be left empty for the regex and zeroed for the ids. This can be seen in figure 5. The topic structure will define what the URL will be for all the calls and what format will be used for response of the "getAllSensorTypesTopic" call.
 
 ```java
 public class Gortz implements BasicRestApi {
