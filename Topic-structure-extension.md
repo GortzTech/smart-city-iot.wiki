@@ -6,7 +6,7 @@ topicStructures.add(new TopicStructure("GreenIoT","\\/([a-zA-Z0-9-_]{1,30})\\/([
 ```
 Figure 4, topic structure for data retrieval in the topic 
  
-In the case of an topic structure for retrieving data, the last field of the TopicStructure constructor needs to be set to “broker”. The first field defines the name of the topic structure, followed by the regEx of the topic and then the id of the groups that will be retrieved. The order of the ids are location, nodeName and organisation.
+In the case of a topic structure for retrieving data, the last field of the TopicStructure constructor needs to be set to “broker”. The first field defines the name of the topic structure, followed by the RegEx of the topic and then the id of the groups that will be retrieved. The order of the ids are location, nodeName and organisation.
 
 ## API calls
 The Api support is structured in a three calls manner. One call to get all the sensor types which will be used at the start of the application to retrieve all the sensor types that the API supports. One to retrieve the latest values of a certain type. The last one to receive more sensor data of one sensor in particular. It is defined in the program as an interface that should be implemented.
