@@ -72,7 +72,7 @@ Figure 6, showing the handling of the inofficial gortz sensor type structure.
  
 The data will be sent to the DataStructureConverter class and handled by the  convertSensorTypesResponse function. Each supported type will be handled in a switch case and the identifier is the name of the api sensor topic. The result of the function should be a list of sensorTypes that will be checked later if they exists and if not, they will be added as unsupported and inactive.
  
-To add support for the API to handle a sensor type in a new way, retrieval will need the conversation and the addition of the type in the database by the …. Function. Only doing one will not be enough.
+To add support for the API to handle a new topic structure, three things needs to be done. The first is to add the name of the topic structure in the switch case as seen in figure 6 with the conversation from response to list of sensor type. The second is define the calls in a new class implenting the BaseicRestAPI Interface. The last things is to add the new topic to the insertStaticTopicStructures function in the SensorDataDbHelper class.
 
 
 
