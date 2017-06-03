@@ -50,7 +50,7 @@ public class Gortz implements BasicRestApi {
 ```
 Figure 7, an example on a Request api class.
  
-The class that implements the BasicRestApi interface will return the endpoints that should called by the program. So for example in the case of the gortz api structure will the “itsUrl.com/sensortypes” be called for retrieving all supported sensor types in the program.
+The class that implements the BasicRestApi interface will return the endpoints that should called by the program. So for example in the case of the gortz api structure, the url “gortz.org/sensortypes” will be called for retrieving all supported sensor types in the program.
 
 ```java
 switch (topicStructure){
@@ -70,7 +70,7 @@ switch (topicStructure){
 ```
 Figure 6, showing the handling of the inofficial gortz sensor type structure. 
  
-The data will be sent to the DataStructureConverter class and handled by the  convertSensorTypesResponse  function. Each supported type will be handled in a switch case and the identifier is the name of the api sensor topic. The result of the function should be a list of sensorTypes that will be checked later if they exists and if not, they will be added as unsupported and inactive.
+The data will be sent to the DataStructureConverter class and handled by the  convertSensorTypesResponse function. Each supported type will be handled in a switch case and the identifier is the name of the api sensor topic. The result of the function should be a list of sensorTypes that will be checked later if they exists and if not, they will be added as unsupported and inactive.
  
 To add support for the API to handle a sensor type in a new way, retrieval will need the conversation and the addition of the type in the database by the …. Function. Only doing one will not be enough.
 
