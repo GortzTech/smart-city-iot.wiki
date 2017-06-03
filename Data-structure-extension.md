@@ -3,7 +3,7 @@ dataStructures.add(new DataStructure("senML","broker"));
 ```
 Figure 7, adding a new data structure suitable for a broker system
  
-To limit the user from using data formats that are not suitable for brokers or api, the new data type is added with the name and the communication’s group name (seen in figure 7). In addition to adding the data structure as an alternative in the database and creating an object to get the right endpoints from, the actual convertion will need to be implemented.
+To separate data structures belonging to API connections and broker connections, they are added with the name and the connection’s group name (seen in figure 7). The senML data structure is only used for broker connections and thus associated with the connection group "broker". Other data structures such as "gortz" are only used for API connections and thus associated with the connection group "api". In addition to adding the data structure as an alternative in the database and creating an object to get the right endpoints from, the actual convertion will need to be implemented.
 
 ```
 switch (dataType){
