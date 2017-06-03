@@ -1,0 +1,79 @@
+The topic structure in the application has two different areas of use, handling broker connections and handling api connections. The first is to retrieve information out of the topic of a broker message. The second is to define how api calls will be made and how the sensor types should be retrieved at start if it is an api connection.
+
+## Topic data retrieval
+```java
+topicStructures.add(new TopicStructure("GreenIoT","\\/([a-zA-Z0-9-_]{1,30})\\/([a-zA-Z0-9-_]{1,30})\\/([a-zA-Z0-9-_]{1,30})\\/([a-zA-Z0-9-_]{1,30})",1,4,2,"broker"));
+```
+Figure 4, topic structure for data retrieval in the topic 
+ 
+In the case of an topic structure for retrieving data, the last field of the TopicStructure constructor needs to be set to “broker”. The first field defines the name of the topic structure, followed by the regEx of the topic and then the id of the groups that will be retrieved. The order of the ids are location, nodeName and organisation.
+
+## API calls
+The Api support is structured in a three calls manner. One call to get all the sensor types which will be used at the start of the application to retrieve all the sensor types that the API supports. One to retrieve the latest values of a certain type. The last one to receive more sensor data of one sensor in particular. It is defined in the program as an interface that should be implemented.
+
+```
+topicStructures.add(new TopicStructure("Gortz","",0,0,0,"api"));
+```
+Figure 5, topic structure for API
+
+```java
+public interface BasicRestApi {
+  RestApiCall getAllSensorTypesTopic();
+ 
+  RestApiCall getDataFromSensorOfDataTypeTopic(String sensorID, String sensorType, int amountOfData, Calendar lastCall);
+ 
+  RestApiCall getLatestSensorValuesOfSensorTypeTopic(StringsensorTypeName,Calendar currentTime);
+}
+```
+Figure 6, BasicRestApi interface for API calls
+
+In the case of the topic structures, which should be used for adding an api topic structure, the last field in the constructor should state “api”. In this case will there be no need for the regex or the ids so these can be left empty for the regex and zeroed for the ids. This can be seen in figure 5. The topic structure here will handle the response of the “getAllSensorTypes” call from the api and is where the requests should be made.  
+
+```java
+public class Gortz implements BasicRestApi {
+   @Override
+   public RestApiCall getAllSensorTypesTopic() {
+       return new RestApiCall("/sensortypes", HttpMethod.GET);
+   }
+ 
+   @Override
+   public RestApiCall getDataFromSensorOfDataTypeTopic(String sensorID, String sensorType, int amountOfData, Calendar lastCall) {
+       return new RestApiCall("/sensors/"+sensorID+"/sensortypes/"+sensorType+"/size/"+amountOfData,HttpMethod.GET);
+   }
+ 
+   @Override
+   public RestApiCall getLatestSensorValuesOfSensorTypeTopic(String sensorType, Calendar currentTime) {
+       return new RestApiCall("/sensors/sensortypes/"+sensorType+"/size/1", HttpMethod.GET);
+   }
+}
+
+```
+Figure 7, an example on a Request api class.
+ 
+The class that implements the BasicRestApi interface will return the endpoints that should called by the program. So for example in the case of the gortz api structure will the “itsUrl.com/sensortypes” be called for retrieving all supported sensor types in the program.
+
+```java
+switch (topicStructure){
+ 
+   case "Gortz":
+       JSONArray arr = new JSONArray(result);
+       for(int i = 0; i< arr.length(); i++){
+           JSONObject t = arr.getJSONObject(i);
+           sensorTypes.add(new SensorType(t.getString("name"),t.getString("unit")));
+       }
+       break;
+    ...
+   default:
+       Log.i(TAG,"No support for the ["+topicStructure+"] topicStructure");
+}
+
+```
+Figure 6, showing the handling of the inofficial gortz sensor type structure. 
+ 
+The data will be sent to the DataStructureConverter class and handled by the  convertSensorTypesResponse  function. Each supported type will be handled in a switch case and the identifier is the name of the api sensor topic. The result of the function should be a list of sensorTypes that will be checked later if they exists and if not, they will be added as unsupported and inactive.
+ 
+To add support for the API to handle a sensor type in a new way, retrieval will need the conversation and the addition of the type in the database by the …. Function. Only doing one will not be enough.
+
+
+
+
