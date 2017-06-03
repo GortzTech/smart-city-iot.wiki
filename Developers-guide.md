@@ -4,11 +4,11 @@ New support of data formats can be sent as pull requests to improve the base app
  
 Most of the settings that the system uses is in the sensorDataDbHelper class, located in "org/gortz/greeniot/smartcityiot/database/sensorDataDbHelpoer.class", and handles the settings that are put into the database. Remember that the database will only be removed if you uninstall the application, and though google takes backups on the database, it might require that you to disable that feature. Handling or converting data however is handled by the DataStrucutreConverter class location in the "org/gortz/greenito/smartcityiot/model/formats/datatype/DataStructureConverter.class".
 
-
-* Sensor types
-* Connections
-* Location
-* Topic structure
+Extension guides 
+* [Sensor types](https://github.com/SweGortz/SmartCityIoT/wiki/Sensor-types-extension)
+* [Connections](https://github.com/SweGortz/SmartCityIoT/wiki/Connections-extension)
+* [Location](https://github.com/SweGortz/SmartCityIoT/wiki/Location-extension)
+* [Topic structure](https://github.com/SweGortz/SmartCityIoT/wiki/Topic-structure-extension)
   * Topic data retrieval
   * Api calls 
-* Data structure
+* [Data structure](https://github.com/SweGortz/SmartCityIoT/wiki/Data-structure-extension)
