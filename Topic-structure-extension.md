@@ -1,4 +1,4 @@
-The topic structure in the application has two different areas of use, handling broker connections and handling api connections. The first is to retrieve information out of the topic of a broker message. The second is to define how api calls will be made and how the sensor types should be retrieved at start if it is an api connection.
+The topic structure in the application is used for two things: handling broker connections and handling api connections. For broker connections, the topic structure is used to retrieve information out of the topic of a broker message. For an API connection, it is used to define how api calls will be made and how the sensor types should be retrieved at start.
 
 ## Topic data retrieval
 ```java
